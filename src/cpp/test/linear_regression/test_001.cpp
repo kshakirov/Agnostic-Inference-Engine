@@ -30,4 +30,13 @@ int main() {
 
     std::cout << "Mean: " << mean(acc) << std::endl;
     std::cout << "Variance: " << variance(acc) << std::endl;
+
+    Eigen::VectorXd x(3);
+    x << 1.0, 2.0, 6.0;
+
+    double mean = x.mean();
+
+    double variance =
+      (x.array() - mean).square().sum()
+      / (x.size() - 1);
 }

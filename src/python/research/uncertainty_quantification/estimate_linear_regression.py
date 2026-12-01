@@ -19,4 +19,13 @@ for i in range(n_repititions):
 bias_a = np.mean(a_hat) - 2
 bias_b = np.mean(b_hat ) - 5
 
+var_a = np.var(a_hat,ddof=1)
+var_b = np.var(b_hat,ddof=1)
+
+
 print(f"bias A = {bias_a}, bias B={bias_b}")
+print(f"var A={var_a}, var B = {var_b}")
+
+cov= np.cov(a_hat,b_hat)
+
+print(f"ковариация = {cov}")
