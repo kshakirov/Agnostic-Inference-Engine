@@ -1,10 +1,11 @@
 from inference_core.estimation.linear_regression_tools import simple_linear_regression
 import numpy as np
-
+from math import sqrt
 rng = np.random.default_rng()
 x = rng.integers(low=0, high=1000, size=100)   # 10 целых в [0, 100)
 
-n_repititions = 100
+n_repititions = 10000
+y_i = np.zeros(n_repititions)
 a_hat =np.zeros(n_repititions)
 b_hat = np.zeros(n_repititions)
 for i in range(n_repititions):
@@ -14,7 +15,7 @@ for i in range(n_repititions):
     A,B = simple_linear_regression(x, y)
     a_hat[i]= A
     b_hat[i] =B
-    print(f"A = {A},B={B}")
+    #print(f"A = {A},B={B}")
 
 bias_a = np.mean(a_hat) - 2
 bias_b = np.mean(b_hat ) - 5
@@ -29,3 +30,27 @@ print(f"var A={var_a}, var B = {var_b}")
 cov= np.cov(a_hat,b_hat)
 
 print(f"ковариация = {cov}")
+
+x_mean = np.mean(x)
+x_diffs = 1.0 / np.sum(np.square(x - x_mean))
+
+print(f"Theoretical variance is  {x_diffs} ")
+
+
+
+
+rng = np.random.default_rng()
+x = rng.integers(low=0, high=1000, size=100)   # 10 целых в [0, 100)
+v = rng_normal.standard_normal(size=100)   # N(0, 1), 10 элементов
+y = 2*x + 5 + v
+A,B = simple_linear_regression(x, y)
+
+e = y - (A*x + B)
+sigma_square = np.sum(np.square(e)) / (len(y) -2)
+print(f"The  estimatied error variance {sigma_square}")
+
+x_mean = np.mean(x)
+s_square = np.sum(np.square(x - x_mean)) / len(x )
+A_e = sqrt(sigma_square / (s_square * len(x)))
+B_e = A_e * sqrt(np.sum(np.square(x)) / len(x))
+print(f"The estimated standard error for A is  {A_e} for B is {B_e}")
