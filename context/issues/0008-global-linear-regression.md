@@ -25,3 +25,11 @@ Statistics Map: regression, then estimator uncertainty. OLS is implemented on a 
 **RU:** Прогнал 10 000 репликаций при фиксированных x и сверил дисперсию наклона с теорией при известной дисперсии шума. Отдельно на новой выборке оценил дисперсию шума по остаткам (n−2) и стандартные ошибки наклона и свободного члена.
 
 [GitHub comment](https://github.com/kshakirov/Agnostic-Inference-Engine/issues/8#issuecomment-7508202665)
+
+## Research update — 2026-12-09
+
+**EN:** Added approximate 95% intervals for both OLS coefficients and the Wald statistic for the slope against 2. Next: finish var_y and clarify mean-response uncertainty versus prediction uncertainty. Separate tooling follow-up: generate the CLIPS completion dictionary and test Tab in rlwrap.
+
+**RU:** Добавил приближённые 95%-е интервалы для обоих коэффициентов МНК и Вальда для наклона против 2. Дальше: добить var_y и развести неопределённость среднего отклика и нового наблюдения. Отдельно по инструментам: собрать словарь CLIPS и проверить Tab в rlwrap.
+
+[GitHub comment](https://github.com/kshakirov/Agnostic-Inference-Engine/issues/8#issuecomment-7542323361)

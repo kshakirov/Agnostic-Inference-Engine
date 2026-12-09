@@ -41,3 +41,6 @@ def power(val, data_1, data_2, critical_value=1.96):
     right_interval_2 = critical_value  - wt_i
     right_zeros_i = 1 - norm.cdf(right_interval_2)
     return left_zeros_i + right_zeros_i
+
+def wald_statistic(estimate, se, theta_0=0.0):
+    return (estimate - theta_0) / se

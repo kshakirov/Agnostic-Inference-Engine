@@ -1,6 +1,7 @@
 from inference_core.estimation.linear_regression_tools import simple_linear_regression
 import numpy as np
 from math import sqrt
+from inference_core.uncertainty_quantification.wald_test_conf_interval import wald_statistic
 rng = np.random.default_rng()
 x = rng.integers(low=0, high=1000, size=100)   # 10 целых в [0, 100)
 
@@ -54,3 +55,16 @@ s_square = np.sum(np.square(x - x_mean)) / len(x )
 A_e = sqrt(sigma_square / (s_square * len(x)))
 B_e = A_e * sqrt(np.sum(np.square(x)) / len(x))
 print(f"The estimated standard error for A is  {A_e} for B is {B_e}")
+
+
+A_conf_interval = 1.96 * A_e
+B_conf_interval = 1.96 * B_e
+
+print(f"A interval = [{ A - A_conf_interval}:{A + A_conf_interval}], B interval = [{B - B_conf_interval}:{B + B_conf_interval}]")
+
+
+print(f" Wald Statistics {wald_statistic(A, A_e, theta_0=2)}")
+
+# variance of Y started
+def var_y(x_fixed):
+    x_fixed **2
