@@ -1,4 +1,5 @@
 from inference_core.estimation.linear_regression_tools import simple_linear_regression
+from inference_core.uncertainty_quantification.linear_regression import estimate_noise_variance
 import numpy as np
 from math import sqrt
 from inference_core.uncertainty_quantification.wald_test_conf_interval import wald_statistic
@@ -47,12 +48,13 @@ y = 2*x + 5 + v
 A,B = simple_linear_regression(x, y)
 
 e = y - (A*x + B)
-sigma_square = np.sum(np.square(e)) / (len(y) -2)
-print(f"The  estimatied error variance {sigma_square}")
+#sigma_square = np.sum(np.square(e)) / (len(y) -2)
+noise_variance_hat = estimate_noise_variance(e, 2)
+print(f"The  estimatied error variance {noise_variance_hat}")
 
 x_mean = np.mean(x)
 s_square = np.sum(np.square(x - x_mean)) / len(x )
-A_e = sqrt(sigma_square / (s_square * len(x)))
+A_e = sqrt(noise_variance_hat / (s_square * len(x)))
 B_e = A_e * sqrt(np.sum(np.square(x)) / len(x))
 print(f"The estimated standard error for A is  {A_e} for B is {B_e}")
 
