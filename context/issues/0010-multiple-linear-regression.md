@@ -42,3 +42,11 @@ A mathematically understood and experimentally verified multiple linear regressi
 **RU:** Прогнал первый стенд на 100 наблюдениях. Матрица 100×3; Gram на обратную даёт единичную с точностью до округления. Дальше — коэффициенты МНК.
 
 [GitHub comment](https://github.com/kshakirov/Agnostic-Inference-Engine/issues/10#issuecomment-7689590544)
+
+## Research update — 2026-12-15
+
+**EN:** Extracted helpers for OLS, residual noise variance and coefficient covariance. The synthetic 100×3 stand now computes all three. Grouped research scripts by topic and replaced numbered names with descriptive ones. Next: standard errors and coefficient intervals.
+
+**RU:** Вынес МНК, оценку дисперсии шума по остаткам и ковариацию коэффициентов. Стенд на 100 наблюдениях с тремя коэффициентами считает всё это. Разложил стенды по темам и заменил номера в именах на смысл. Дальше — стандартные ошибки и интервалы коэффициентов.
+
+[GitHub comment](https://github.com/kshakirov/Agnostic-Inference-Engine/issues/10#issuecomment-7725034858)
