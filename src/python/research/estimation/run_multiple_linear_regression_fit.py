@@ -5,7 +5,7 @@ from inference_core.utils import prep_data
 from inference_core.uncertainty_quantification.linear_regression import estimate_noise_variance, covariance_matrix
 
 from inference_core.estimation.linear_regression import gram_matrix, least_squares
-
+from inference_core.uncertainty_quantification.wald_test_conf_interval import wald_statistic
 size =100
 rng_normal = np.random.default_rng()
 x_1 = rng_normal.integers(low=0,high=1000,size=100)
@@ -45,3 +45,31 @@ print(f"noise_variance_hat = {noise_variance_hat}")
 
 covariance_m = covariance_matrix(n3_matrix_gramm_inv, noise_variance_hat)
 print(f"covariance_matrix {covariance_m}")
+
+
+print(f"SE for each just diag from covariance matrix ")
+se_i = np.sqrt(np.diag(covariance_m))
+print(se_i)
+
+print(f"now confidence interval of coefficients")
+
+conf_intrervals_plus  = beta_hat + 1.96  * se_i
+conf_intrervals_minus  = beta_hat - 1.96  * se_i
+
+print(conf_intrervals_plus)
+print(conf_intrervals_minus)
+print("hipothesis X1 vs 0")
+wald_stats = wald_statistic(beta_hat[1], se_i[1])
+print(wald_stats)
+
+print("hipothesis X1 vs 2")
+wald_stats = wald_statistic(beta_hat[1], se_i[1], theta_0=2)
+print(wald_stats)
+
+
+print("prediction")
+
+x_asterix = np.array([1,200,300])
+
+prediction = x_asterix.T @ beta_hat
+print(f"prediction is {prediction}")
