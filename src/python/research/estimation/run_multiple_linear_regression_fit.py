@@ -5,7 +5,11 @@ from inference_core.utils import prep_data
 from inference_core.uncertainty_quantification.linear_regression import estimate_noise_variance, covariance_matrix
 
 from inference_core.estimation.linear_regression import gram_matrix, least_squares
-from inference_core.uncertainty_quantification.wald_test_conf_interval import wald_statistic
+from inference_core.uncertainty_quantification.wald_test_conf_interval import wald_statistic, confidence_inerval_only
+
+from math import sqrt
+
+
 size =100
 rng_normal = np.random.default_rng()
 x_1 = rng_normal.integers(low=0,high=1000,size=100)
@@ -73,3 +77,17 @@ x_asterix = np.array([1,200,300])
 
 prediction = x_asterix.T @ beta_hat
 print(f"prediction is {prediction}")
+
+
+
+
+prediction_var = x_asterix.T @ covariance_m @ x_asterix
+prediction_var_with_noise_var = prediction_var + noise_variance_hat
+print(f"prediction var {prediction_var} and plus noise variance hat {prediction_var_with_noise_var}")
+se = sqrt(prediction_var_with_noise_var)
+conf_interval_l, conf_interval_r = confidence_inerval_only(prediction, se)
+print(f"confidence interval is {conf_interval_l}:{conf_interval_r}")
+
+
+prediction = x_asterix.T @ beta_hat
+print(f"checking prediction fits interval {prediction}")

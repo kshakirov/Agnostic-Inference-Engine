@@ -30,6 +30,11 @@ def confidence_interval(data_1, data_2, critical_value=1.96):
     confidence_interval_r = means_diff + se * critical_value
     return confidence_interval_l, confidence_interval_r
 
+def confidence_inerval_only(estimate, se, critical_value=1.96):
+    confidence_interval_l = estimate -  se * critical_value
+    confidence_interval_r = estimate + se * critical_value
+    return confidence_interval_l, confidence_interval_r
+
 def p_value(wald):
     return 2 * norm.cdf(-(abs(wald)))
 

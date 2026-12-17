@@ -39,4 +39,7 @@ int main() {
     double variance =
       (x.array() - mean).square().sum()
       / (x.size() - 1);
+
+    auto x_gramm = x.transpose() * x;
+    std:: cout << "Gramm matrix for vector x "  << x_gramm <<  std::endl;
 }
