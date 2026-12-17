@@ -1,0 +1,13 @@
+- [Home](Home)
+- [Foundations](Foundations)
+  - [Statistics Map](STATISTICS_MAP)
+  - [Philosophy of Inference](Philosophy-of-Inference)
+  - [Research & Engineering Methodology](Research-and-Engineering-Methodology)
+- [Architecture](Architecture)
+- [Research](Research)
+  - [Theory Lab](Theory-Lab)
+- [Engineering Decisions](Engineering-Decisions)
+  - [ADR-001](ADR-001-Estimation-and-Uncertainty)
+- [Experiments](Experiments)
+
+[Русский вход](Home-RU) · [Issues](https://github.com/kshakirov/Agnostic-Inference-Engine/issues)

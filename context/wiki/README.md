@@ -1,7 +1,7 @@
 # GitHub Wiki
 
-Локальный рабочий снимок Wiki. Новая навигация подготовлена **2026-11-24** и
-пока не опубликована в GitHub Wiki.
+Локальный рабочий снимок Wiki. Новая навигация опубликована **2026-11-26**
+в коммите Wiki `78837e6`.
 
 ## Навигация
 
@@ -15,6 +15,7 @@
 - [Методология исследования и разработки](Research-and-Engineering-Methodology-RU.md)
 - [Architecture](Architecture.md)
 - [Engineering Decisions](Engineering-Decisions.md)
+- [ADR-001 — Разделение оценивания и оценки неопределённости](ADR-001-Estimation-and-Uncertainty.md)
 - [Research — English](Research.md)
 - [Исследования — рабочая карта](Research-RU.md)
 - [Experiments](Experiments.md)
